@@ -10,6 +10,9 @@ import { Footer } from './footer/footer';
 import { FormsModule } from '@angular/forms';
 import { ShoppingCart } from './shopping-cart/shopping-cart';
 import { ProductDetails2 } from './product-details2/product-details2';
+import { Home } from './home/home';
+import { Categories } from './categories/categories';
+import { NotFound } from './not-found/not-found';
 
 @NgModule({
   declarations: [
@@ -21,6 +24,9 @@ import { ProductDetails2 } from './product-details2/product-details2';
     Footer,
     ShoppingCart,
     ProductDetails2,
+    Home,
+    Categories,
+    NotFound,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
