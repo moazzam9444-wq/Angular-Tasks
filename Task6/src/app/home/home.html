@@ -1,0 +1,55 @@
+<h1>Featured Products</h1>
+
+<div class="overview">
+
+  <h2>ELECTROSHOP OVERVIEW</h2>
+
+  <div class="statistics">
+
+    <div class="stat-card">
+      <h3>{{ totalProducts }}</h3>
+      <p>Total Products</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>{{ availableProducts }}</h3>
+      <p>Available Products</p>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="featured-products">
+  @for (item of featuredProducts; track item.id) {
+    <div class="product-card">
+
+      <img [src]="item.image" [alt]="item.name" />
+
+      <h3>{{ item.name }}</h3>
+
+      <p>{{ item.description }}</p>
+
+      <p>Category: {{ item.category }}</p>
+
+      <p class="price">Price: {{ item.price | currency }}</p>
+
+      @if (item.isAvailable) {
+        <p class="available">Available</p>
+      } @else {
+        <p class="unavailable">Out of Stock</p>
+      }
+
+      @if (item.discount > 0) {
+        <p class="discount">
+          Special Offer: {{ item.discount }}%
+        </p>
+      }
+
+      <a [routerLink]="['/product-details', item.id]">
+        View Details
+      </a>
+
+    </div>
+  }
+</div>
