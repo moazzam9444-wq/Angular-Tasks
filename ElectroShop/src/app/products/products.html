@@ -1,0 +1,35 @@
+@for (item of productts; track item.id) {
+  <div
+    class="product-card"
+    [ngClass]="{
+      available: item.isAvailable,
+      unavailable: !item.isAvailable,
+      discounted: item.discount > 0,
+    }"
+  >
+    <img [src]="item.image" [alt]="item.name" />
+
+    <p>{{ item.name | uppercase }}</p>
+
+    <p>{{ item.category | titlecase }}</p>
+
+    <p>{{ item.description | slice: 0 : 30 }}</p>
+
+    <p>Price: {{ item.price | currency: 'JOD' }}</p>
+
+    <p>Discount: {{ item.discount | percent }}</p>
+
+    <p>Decimal Price: {{ item.price | number: '1.2-2' }}</p>
+
+    @if (item.isAvailable == true) {
+      <p>Availabe</p>
+    } @else {
+      <p>Out Of Stuck</p>
+    }
+
+    @if (item.discount > 0) {
+      <p [ngStyle]="{ color: item.discount >= 0.2 ? 'red' : 'orange' }">Special Offer</p>
+    }
+    <button [routerLink]="['/product-details', item.id]">View Details</button>
+  </div>
+}

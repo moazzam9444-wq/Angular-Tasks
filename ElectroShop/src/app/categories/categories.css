@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  padding: 30px;
+  text-align: center;
+}
+
+/* Category Buttons */
+
+button {
+  background-color: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #ddd;
+  padding: 12px 20px;
+  margin: 8px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #e2e8f0;
+}
+
+/* Selected Category */
+
+button.active {
+  background-color: #1e293b;
+  color: white;
+  border-color: #1e293b;
+}
+
+/* Category Messages and Products */
+
+p {
+  background-color: #f8fafc;
+  color: #1e293b;
+  padding: 15px;
+  margin: 15px auto;
+  max-width: 500px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 17px;
+}

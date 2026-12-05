@@ -1,11 +1,9 @@
 <h1>Featured Products</h1>
 
 <div class="overview">
-
   <h2>ELECTROSHOP OVERVIEW</h2>
 
   <div class="statistics">
-
     <div class="stat-card">
       <h3>{{ totalProducts }}</h3>
       <p>Total Products</p>
@@ -15,15 +13,12 @@
       <h3>{{ availableProducts }}</h3>
       <p>Available Products</p>
     </div>
-
   </div>
-
 </div>
 
 <div class="featured-products">
   @for (item of featuredProducts; track item.id) {
     <div class="product-card">
-
       <img [src]="item.image" [alt]="item.name" />
 
       <h3>{{ item.name }}</h3>
@@ -41,15 +36,42 @@
       }
 
       @if (item.discount > 0) {
-        <p class="discount">
-          Special Offer: {{ item.discount }}%
-        </p>
+        <p class="discount">Special Offer: {{ item.discount }}%</p>
       }
 
-      <a [routerLink]="['/product-details', item.id]">
-        View Details
-      </a>
-
+      <a [routerLink]="['/product-details', item.id]"> View Details </a>
     </div>
   }
 </div>
+
+<h2>Product Details</h2>
+
+<div class="product-card">
+  <!-- UpperCasePipe -->
+  <h3>{{ productName | uppercase }}</h3>
+
+  <!-- LowerCasePipe -->
+  <p>{{ description | lowercase }}</p>
+
+  <!-- TitleCasePipe -->
+  <p>Category: {{ category | titlecase }}</p>
+
+  <!-- CurrencyPipe -->
+  <p>Price: {{ price | currency: 'USD' }}</p>
+
+  <!-- DecimalPipe -->
+  <p>Rating: {{ rating | number: '1.2-2' }}</p>
+
+  <!-- PercentPipe -->
+  <p>Discount: {{ discount | percent }}</p>
+
+  <!-- SlicePipe with String -->
+  <p>Short Name: {{ productName | slice: 0 : 6 }}</p>
+</div>
+
+<!-- SlicePipe with Array -->
+<h2>Featured Products</h2>
+
+@for (product of products | slice: 0 : 3; track product) {
+  <p>{{ product }}</p>
+}

@@ -24,4 +24,12 @@ export class Home {
       this.availableProducts = data;
     });
   }
+  productName: string = 'gaming laptop';
+  description: string = 'HIGH PERFORMANCE LAPTOP';
+  category: string = 'gaming and electronics';
+  price: number = 750;
+  rating: number = 4.56789;
+  discount: number = 0.15;
+
+  products: string[] = ['Laptop', 'Mouse', 'Keyboard', 'Monitor', 'Headphones'];
 }

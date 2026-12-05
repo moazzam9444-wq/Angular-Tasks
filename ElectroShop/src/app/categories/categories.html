@@ -1,0 +1,39 @@
+@for (item of categories; track item) {
+  <button (click)="getProductsOfCategory(item)" [ngClass]="{ active: item === selectedCategory }">
+    {{ item | titlecase }} ({{ getProductCount(item) }})
+  </button>
+}
+@switch (selectedCategory) {
+  @case ('Laptops') {
+    <p>Explore our latest laptops.</p>
+  }
+
+  @case ('Smartphones') {
+    <p>Discover our latest smartphones.</p>
+  }
+
+  @case ('Accessories') {
+    <p>Find accessories for your devices.</p>
+  }
+
+  @case ('Gaming') {
+    <p>Discover gaming products.</p>
+  }
+
+  @case ('Home Appliances') {
+    <p>Explore home appliances.</p>
+  }
+
+  @default {
+    <p>Please select a category.</p>
+  }
+}
+@if (selectedCategory !== '') {
+  @if (filteredProducts.length === 0) {
+    <p>No products found</p>
+  } @else {
+    @for (item of filteredProducts; track item.id) {
+      <p>{{ item.name }}</p>
+    }
+  }
+}
