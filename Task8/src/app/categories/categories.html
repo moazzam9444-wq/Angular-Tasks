@@ -1,0 +1,19 @@
+<h2>Categories</h2>
+
+@for (item of categories; track item) {
+  <button (click)="getProductsOfCategory(item)">
+    {{ item | titlecase }}
+  </button>
+}
+
+<h2>Products</h2>
+
+@for (item of filteredProducts; track item.id) {
+  <div class="product-card">
+    <img [src]="item.thumbnail" [alt]="item.title" />
+
+    <p>{{ item.title }}</p>
+    <p>Price: {{ item.price | currency: 'JOD' }}</p>
+    <p>Category: {{ item.category | titlecase }}</p>
+  </div>
+}

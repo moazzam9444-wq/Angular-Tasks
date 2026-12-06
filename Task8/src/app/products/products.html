@@ -1,0 +1,46 @@
+@for (item of productts; track item.id) {
+  <div
+    class="product-card"
+    [ngClass]="{
+      available: item.stock > 0,
+      unavailable: item.stock === 0,
+      discounted: item.discountPercentage > 0,
+    }"
+  >
+    <img [src]="item.thumbnail" [alt]="item.title" />
+
+    <p>{{ item.title | uppercase }}</p>
+
+    <p>Category: {{ item.category | titlecase }}</p>
+
+    <p>Brand: {{ item.brand }}</p>
+
+    <p>{{ item.description | slice: 0 : 30 }}</p>
+
+    <p>Price: {{ item.price | currency: 'JOD' }}</p>
+
+    <p>Rating: {{ item.rating }}</p>
+
+    <p>Stock: {{ item.stock }}</p>
+
+    @if (item.stock > 0) {
+      <p>Available</p>
+    } @else {
+      <p>Out Of Stock</p>
+    }
+
+    @if (item.discountPercentage > 0) {
+      <p>Discount: {{ item.discountPercentage / 100 | percent }}</p>
+
+      <p
+        [ngStyle]="{
+          color: item.discountPercentage >= 20 ? 'red' : 'orange',
+        }"
+      >
+        Special Offer
+      </p>
+    }
+
+    <button [routerLink]="['/product-details', item.id]">View Details</button>
+  </div>
+}

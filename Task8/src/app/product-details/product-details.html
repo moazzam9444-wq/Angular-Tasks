@@ -1,0 +1,29 @@
+@if (product) {
+  <div class="product-details">
+    <img [src]="product.thumbnail" [alt]="product.title" />
+
+    <h2>{{ product.title | titlecase }}</h2>
+
+    <p>Category: {{ product.category | titlecase }}</p>
+
+    <p>Brand: {{ product.brand }}</p>
+
+    <p>Description: {{ product.description }}</p>
+
+    <p>Rating: {{ product.rating }}</p>
+
+    <p>Stock: {{ product.stock }}</p>
+
+    <p>Original Price: {{ product.price | currency: 'JOD' }}</p>
+
+    @if (product.discountPercentage > 0) {
+      <p>Discount: {{ product.discountPercentage / 100 | percent }}</p>
+
+      <p>Final Price: {{ FinalPrice | currency: 'JOD' }}</p>
+    }
+    <button (click)="addToCart()">Add To Cart</button>
+    <button routerLink="/products">Back to Products</button>
+  </div>
+} @else {
+  <p>Loading...</p>
+}

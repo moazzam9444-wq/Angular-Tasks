@@ -1,0 +1,22 @@
+<h2>Special Offers</h2>
+
+@if (products.length > 0) {
+  @for (item of products; track item.id) {
+    <div class="product-card">
+      <img [src]="item.thumbnail" [alt]="item.title" />
+
+      <h3>{{ item.title | titlecase }}</h3>
+
+      <p>Original Price: {{ item.price | currency: 'JOD' }}</p>
+
+      <p>Discount: {{ item.discountPercentage / 100 | percent }}</p>
+
+      <p>
+        Final Price:
+        {{ item.price - (item.price * item.discountPercentage) / 100 | currency: 'JOD' }}
+      </p>
+    </div>
+  }
+} @else {
+  <p>There are no offers.</p>
+}

@@ -1,0 +1,73 @@
+h1,
+h2,
+p {
+  text-align: center;
+}
+
+h1,
+h2 {
+  color: #1e293b;
+  margin-top: 30px;
+}
+
+/* Featured Products */
+
+.products-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.product-card {
+  width: 230px;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  background-color: white;
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+button {
+  background-color: #1e293b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #334155;
+}
+
+/* Shopping Statistics */
+
+.statistics-container {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 20px;
+}
+
+.stat-card {
+  width: 230px;
+  background-color: #f1f5f9;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat-card p {
+  font-size: 30px;
+  font-weight: bold;
+  color: #2563eb;
+}

@@ -1,0 +1,28 @@
+<h2>Checkout</h2>
+
+<form (ngSubmit)="placeOrder()">
+  <label>Customer Name</label>
+  <input type="text" name="customerName" [(ngModel)]="customerName" required />
+
+  <label>Email</label>
+  <input type="email" name="email" [(ngModel)]="email" required />
+
+  <label>Phone Number</label>
+  <input type="tel" name="phoneNumber" [(ngModel)]="phoneNumber" required />
+
+  <label>Delivery Address</label>
+  <textarea name="deliveryAddress" [(ngModel)]="deliveryAddress" required> </textarea>
+
+  <h2>Selected Products</h2>
+
+  @for (item of cartItems; track item.product.id) {
+    <div>
+      <p>Product: {{ item.product.title }}</p>
+      <p>Quantity: {{ item.quantity }}</p>
+    </div>
+  }
+
+  <h2>Total Price: {{ totalPrice | currency: 'JOD' }}</h2>
+
+  <button type="submit">Confirm Order</button>
+</form>

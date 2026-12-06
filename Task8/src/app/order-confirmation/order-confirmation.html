@@ -1,0 +1,24 @@
+@if (order) {
+  <h2>Order Submitted Successfully!</h2>
+
+  <p>Order ID: {{ order.id }}</p>
+
+  <p>Customer Name: {{ order.customerName }}</p>
+
+  <p>Delivery Address: {{ order.deliveryAddress }}</p>
+
+  <h3>Ordered Products</h3>
+
+  @for (item of order.products; track item.product.id) {
+    <div>
+      <p>Product: {{ item.product.title }}</p>
+      <p>Quantity: {{ item.quantity }}</p>
+    </div>
+  }
+
+  <h3>Total Amount: {{ order.totalPrice | currency: 'JOD' }}</h3>
+
+  <button routerLink="/home">Back to Home</button>
+} @else {
+  <p>No order found.</p>
+}

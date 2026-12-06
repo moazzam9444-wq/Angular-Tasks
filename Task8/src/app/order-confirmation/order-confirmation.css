@@ -1,0 +1,62 @@
+:host {
+  display: block;
+  max-width: 650px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f8fafc;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px #00000010;
+}
+
+h2 {
+  text-align: center;
+  color: #16a34a;
+  background-color: #dcfce7;
+  padding: 20px;
+  border-radius: 8px;
+  margin-bottom: 25px;
+}
+
+h3 {
+  color: #1e293b;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #ddd;
+  margin-top: 25px;
+}
+
+p {
+  color: #475569;
+  font-size: 17px;
+  padding: 12px;
+  background-color: white;
+  border-radius: 6px;
+  margin: 10px 0;
+}
+
+h3:last-of-type {
+  color: #16a34a;
+  font-size: 22px;
+  text-align: center;
+  border: none;
+  background-color: #dcfce7;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background-color: #1e293b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #334155;
+}
