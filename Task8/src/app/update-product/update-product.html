@@ -1,0 +1,33 @@
+<h2>Update Product</h2>
+
+@if (product) {
+  <form>
+    <label>Product Name</label>
+    <input type="text" [(ngModel)]="product.title" name="title" />
+
+    <label>Description</label>
+    <textarea [(ngModel)]="product.description" name="description"></textarea>
+
+    <label>Price</label>
+    <input type="number" [(ngModel)]="product.price" name="price" />
+
+    <label>Brand</label>
+    <input type="text" [(ngModel)]="product.brand" name="brand" />
+
+    <label>Category</label>
+    <input type="text" [(ngModel)]="product.category" name="category" />
+
+    <label>Stock Quantity</label>
+    <input type="number" [(ngModel)]="product.stock" name="stock" />
+
+    <label>Discount Percentage</label>
+    <input type="number" [(ngModel)]="product.discountPercentage" name="discountPercentage" />
+
+    <label>Product Image</label>
+    <input type="text" [(ngModel)]="product.thumbnail" name="thumbnail" />
+
+    <button type="button" (click)="updateProduct()">Update Product</button>
+  </form>
+} @else {
+  <p>Loading...</p>
+}

@@ -17,6 +17,8 @@ import { Checkout } from './checkout/checkout';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
 import { provideHttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
+import { ProductManagement } from './product-management/product-management';
+import { UpdateProduct } from './update-product/update-product';
 
 @NgModule({
   declarations: [
@@ -30,6 +32,8 @@ import { FormsModule } from '@angular/forms';
     Cart,
     Checkout,
     OrderConfirmation,
+    ProductManagement,
+    UpdateProduct,
   ],
   imports: [BrowserModule, AppRoutingModule, FormsModule],
   providers: [

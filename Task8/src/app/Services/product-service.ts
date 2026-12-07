@@ -58,4 +58,12 @@ export class ProductService {
   getLastOrder() {
     return this.lastOrder;
   }
+
+  updateProduct(id: string, product: Product) {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, product);
+  }
+
+  deleteProduct(id: string) {
+    return this.http.delete<Product>(`${this.apiUrl}/${id}`);
+  }
 }

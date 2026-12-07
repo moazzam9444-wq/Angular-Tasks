@@ -11,6 +11,9 @@ import { OrderConfirmation } from './order-confirmation/order-confirmation';
 import { Checkout } from './checkout/checkout';
 import { Cart } from './cart/cart';
 
+import { ProductManagement } from './product-management/product-management';
+import { UpdateProduct } from './update-product/update-product';
+
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: Home },
@@ -21,6 +24,11 @@ const routes: Routes = [
   { path: 'orderconfirmation', component: OrderConfirmation },
   { path: 'checkout', component: Checkout },
   { path: 'cart', component: Cart },
+
+  // New Routes
+  { path: 'product-management', component: ProductManagement },
+  { path: 'update-product/:id', component: UpdateProduct },
+
   { path: '**', component: NotFount },
 ];
 
